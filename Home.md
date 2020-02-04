@@ -1,22 +1,32 @@
 # Ecosphere Sentinel
 
-Welcome to the ecosphere-sentinel wiki!
-
 - [Ecosphere Sentinel](#ecosphere-sentinel)
 	- [Outline](#outline)
 	- [Getting Started](#getting-started)
 
 ## Outline
 
-Ecosphere Sentinel is a modularised environment monitoring system. The Ecosphere Sentinel is a connection of nodes (biome nodes). Each node is modulated by two pieces of software the "Biome Eye" and the "Biome Link".
+Ecosphere Sentinel is a clustered environment monitoring software suite. The software suite consists of two modules. The node cluster (set of Ecosphere Nodes) & the mothership (The ecosphere sentinel). Each Node in the cluster should send data to the *Sentinel* on a specified interval. The Sentinel packages the recived data to provide a simple API service.
 
-- The **Biome Eye** is software that should read data continuosly from various sensors attached to the system. The data will be cleaned up and streamed constantly without any sort of persistence.
-- The **Biome Link** is the connection between the *eye* and the *sentinel*. The sentinel catches the streamed data from the *eye* and sends the data with a request to the *sentinel* on a specified interval.
-- **Ecosphere Sentinel** is the main server & controller for the software suite. The sentinel recives data from *biome nodes*. The data is packaged in an organized manner & stored into a database. In addition to providing a organized stoarge manner the *sentinel* is an open api service. The Sentinel should be able to grab datasets and output them in an organized manner.
+- **Ecosphere Sentinel** is the main server for the node cluster. The Sentinel is a controller & provides an API service for public applications to interface. An overview of Sentinel's requirements are as followed:
+  - Administration
+    - [x] The Sentinel should be able to register a Node to it's database.
+    - [ ] The Sentinel should be able to access error logs from Nodes.
+    - [ ] The Sentinel should be able to configure a Node.
+    - [x] The Sentinel should be able to ping the status of Nodes.
+  - Sensory
+    - [x] The Sentinel should be able to receive sesnsor data from a Node.
+    - [x] Sensor data should be saved persistently.
+- **Ecosphere Node** is a continuous monitoring and uplinking service. Nodes poll enviroment data (pressure, temperature, and humidity) then uploades it to the main server. An overview of Node's requirements are as followed:
+  - Administration
+    - [ ] The Node should be able to send an authorization key to a node.
+    - [ ] The Node should be able to be configured by a Sentinel holding a valid authorization key.
+    - [x] The Node should log sensor errors.
+    - [x] The Node should log network errors.
+    - [x] The Node should be able to send error logs.
+  - Sensory
+    - [x] The Node should be able to upload data from sensors.
+    - [x] The Node should be able to read data from sensors.
 
 ## Getting Started
-__**Documents of intrest**\_\_
-- [Specifications](Specifications)
-- Design
-  - [API](API)
-  - [Design](Design)
+For getting started with development checkout the [requirements & specifications overview](Overview)
